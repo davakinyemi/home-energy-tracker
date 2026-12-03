@@ -1,0 +1,24 @@
+name: home-energy-tracker
+
+services:
+  postgres:
+    image: postgres:18
+    container_name: home-energy-tracker-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: home_energy_tracker
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d home_energy_tracker"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
