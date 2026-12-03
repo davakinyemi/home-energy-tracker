@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: user-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/home_energy_tracker
+    username: admin
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: validate
