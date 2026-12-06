@@ -1,0 +1,14 @@
+### Creates a new patient
+POST http://localhost:8080/api/v1/user
+Content-Type: application/json
+
+{
+  "name": "John",
+  "surname": "Doe",
+  "email": "johndoe@example.com",
+  "address": "123 main street",
+  "alert": false,
+  "energyAlertThreshold": 0
+}
+
+###
