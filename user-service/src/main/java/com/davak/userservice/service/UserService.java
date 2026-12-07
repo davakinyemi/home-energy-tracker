@@ -4,7 +4,6 @@ import com.davak.userservice.dto.UserDto;
 import com.davak.userservice.entity.User;
 import com.davak.userservice.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;
@@ -14,7 +13,6 @@ import java.util.UUID;
  * @version 1.0
  */
 @Service
-@Slf4j
 @RequiredArgsConstructor
 public class UserService {
 
