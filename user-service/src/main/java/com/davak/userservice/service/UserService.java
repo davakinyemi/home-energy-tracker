@@ -24,7 +24,7 @@ public class UserService {
         // Simulate user creation logic
         // Don't log the whole DTO: it holds personal data (email, address)
         // and raw client strings, which could forge extra log lines.
-        log.info("Creating user");
+
         final User createdUser = User.builder()
                 .name(input.getName())
                 .surname(input.getSurname())
@@ -40,14 +40,12 @@ public class UserService {
     }
 
     public UserDto getUserById(UUID id) {
-        log.info("Getting user by id {}", id);
         return userRepository.findById(id)
                 .map(this::toDto)
                 .orElse(null);
     }
 
     public void updateUser(UUID id, UserDto userDto) {
-        log.info("Updating user with id {}", id);
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));
 
@@ -62,7 +60,6 @@ public class UserService {
     }
 
     public void deleteUser(UUID id) {
-        log.info("Deleting user with id {}", id);
         User user =  userRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));
         userRepository.delete(user);
