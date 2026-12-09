@@ -17,13 +17,13 @@ public class DeviceController {
     private final DeviceService deviceService;
 
     @GetMapping("/{id}")
-    private ResponseEntity<DeviceDto> getDeviceById(@PathVariable UUID id) {
+    public ResponseEntity<DeviceDto> getDeviceById(@PathVariable UUID id) {
         DeviceDto device = deviceService.getDeviceById(id);
         return ResponseEntity.ok().body(device);
     }
 
     @GetMapping("/all")
-    private ResponseEntity<List<DeviceDto>> getDevices() {
+    public ResponseEntity<List<DeviceDto>> getDevices() {
         List<DeviceDto> devices = deviceService.getAllDevices();
         return ResponseEntity.ok().body(devices);
     }

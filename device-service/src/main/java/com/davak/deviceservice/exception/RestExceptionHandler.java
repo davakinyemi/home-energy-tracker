@@ -12,7 +12,6 @@ public class RestExceptionHandler {
 
     @ExceptionHandler(DeviceNotFoundException.class)
     public ResponseEntity<String> handleDeviceNotFoundException(DeviceNotFoundException e) {
-        log.warn("Device not found {}", e.getMessage());
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(e.getMessage());
     }
