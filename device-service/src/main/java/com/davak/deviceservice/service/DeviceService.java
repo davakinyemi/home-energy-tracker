@@ -2,6 +2,7 @@ package com.davak.deviceservice.service;
 
 import com.davak.deviceservice.dto.DeviceDto;
 import com.davak.deviceservice.entity.Device;
+import com.davak.deviceservice.exception.DeviceNotFoundException;
 import com.davak.deviceservice.repository.DeviceRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -17,7 +18,7 @@ public class DeviceService {
 
     public DeviceDto getDeviceById(UUID id) {
         Device device = deviceRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Device not found with id " + id));
+                .orElseThrow(() -> new DeviceNotFoundException("Device not found with id " + id));
         return mapToDto(device);
     }
 
@@ -39,7 +40,7 @@ public class DeviceService {
 
     public DeviceDto updateDevice(UUID id, DeviceDto deviceDto) {
         Device existingDevice = deviceRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Device not found with id " + id));
+                .orElseThrow(() -> new DeviceNotFoundException("Device not found with id " + id));
 
         existingDevice.setName(deviceDto.getName());
         existingDevice.setType(deviceDto.getType());
@@ -52,7 +53,7 @@ public class DeviceService {
 
     public void deleteDevice(UUID id) {
         if (!deviceRepository.existsById(id)) {
-            throw new IllegalArgumentException("Device not found with id " + id);
+            throw new DeviceNotFoundException("Device not found with id " + id);
         }
         deviceRepository.deleteById(id);
     }
