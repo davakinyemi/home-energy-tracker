@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: ingestion-service
+
+  kafka:
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      # Sends EnergyUsageEvent as JSON (Jackson 3 serializer in Spring Kafka 4)
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+    bootstrap-servers:
+      - "localhost:9094"
+    template:
+      default-topic: "energy-usage"
