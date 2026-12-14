@@ -243,9 +243,9 @@ public class ContinuousDataSimulator implements CommandLineRunner {
         log.info("ContinuousDataSimulator started...");
     }
 
-    @Scheduled(fixedRateString = "${simulation.interval-ms}")
+    // @Scheduled(fixedRateString = "${simulation.interval-ms}")
     public void sendMockData() {
-        for (int i = 0; i < requestsPerInterval; i++) {
+        /* for (int i = 0; i < requestsPerInterval; i++) {
             EnergyUsageDto dto = EnergyUsageDto.builder()
                     .deviceId(UUID.fromString(deviceIds[i % deviceIds.length]))
                     .energyConsumed(Math.round(random.nextDouble(0.0, 10.0) * 100.0) / 100.0)
@@ -265,6 +265,6 @@ public class ContinuousDataSimulator implements CommandLineRunner {
             } catch (Exception e) {
                 log.error("Failed to send data: {}", e.getMessage());
             }
-        }
+        } */
     }
 }

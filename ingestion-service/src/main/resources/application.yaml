@@ -20,3 +20,4 @@ simulation:
   endpoint: "http://localhost:${server.port}/api/v1/ingestion"
   requests-per-interval: 1000
   interval-ms: 5000
+  parallel-threads: 10
