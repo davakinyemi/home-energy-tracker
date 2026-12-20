@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: usage-service
+
+  kafka:
+    consumer:
+      group-id: usage-service
+      # A new consumer group starts from the oldest message instead of only new ones
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      # Wraps the JSON deserializer so an unreadable message is logged and skipped
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring:
+          deserializer:
+            value:
+              delegate:
+                class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+          json:
+            type:
+              mapping: energyUsageEvent:com.davak.kafka.event.EnergyUsageEvent
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+    template:
+      default-topic: "energy-alerts"
+
+    bootstrap-servers:
+      - "localhost:9094"
+
+# Influx DB Configs
+influx:
+  url: http://localhost:8072
+  token: admin-token
+  org: davak
+  bucket: usage-bucket
+
+device:
+  service:
+    url: http://localhost:8081/api/v1/device
+
+user:
+  service:
+    url: http://localhost:8080/api/v1/user
+
+server:
+  port: 8083
