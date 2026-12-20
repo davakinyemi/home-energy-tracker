@@ -26,12 +26,12 @@ public class UserService {
         // and raw client strings, which could forge extra log lines.
 
         final User createdUser = User.builder()
-                .name(input.getName())
-                .surname(input.getSurname())
-                .email(input.getEmail())
-                .address(input.getAddress())
-                .alert(input.isAlert())
-                .energyAlertThreshold(input.getEnergyAlertThreshold())
+                .name(input.name())
+                .surname(input.surname())
+                .email(input.email())
+                .address(input.address())
+                .alert(input.alert())
+                .energyAlertThreshold(input.energyAlertThreshold())
                 .build();
 
         final User savedUser = userRepository.save(createdUser);
@@ -54,12 +54,12 @@ public class UserService {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new UserNotFoundException("User not found " + id));
 
-        user.setName(userDto.getName());
-        user.setSurname(userDto.getSurname());
-        user.setEmail(userDto.getEmail());
-        user.setAddress(userDto.getAddress());
-        user.setAlert(userDto.isAlert());
-        user.setEnergyAlertThreshold(userDto.getEnergyAlertThreshold());
+        user.setName(userDto.name());
+        user.setSurname(userDto.surname());
+        user.setEmail(userDto.email());
+        user.setAddress(userDto.address());
+        user.setAlert(userDto.alert());
+        user.setEnergyAlertThreshold(userDto.energyAlertThreshold());
 
         userRepository.save(user);
     }
