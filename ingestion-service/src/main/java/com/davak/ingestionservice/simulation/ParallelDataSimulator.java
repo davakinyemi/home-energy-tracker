@@ -265,7 +265,7 @@ public class ParallelDataSimulator implements CommandLineRunner {
             executorService.submit(() -> {
                 for (int j = 0; j < requestsForThread; j++) {
                     EnergyUsageDto dto = EnergyUsageDto.builder()
-                            .deviceId(UUID.fromString(deviceIds[j % deviceIds.length]))
+                            .deviceId(UUID.fromString(deviceIds[random.nextInt(deviceIds.length)]))
                             .energyConsumed(Math.round(random.nextDouble(0.0, 10.0) * 100.0) / 100.0)
                             .timestamp(LocalDateTime.now()
                                     .atZone(ZoneId.systemDefault()).toInstant())
