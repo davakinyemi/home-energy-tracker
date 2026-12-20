@@ -1,8 +1,11 @@
 package com.davak.usageservice.service;
 
+import com.davak.kafka.event.AlertEvent;
 import com.davak.kafka.event.EnergyUsageEvent;
 import com.davak.usageservice.client.DeviceClient;
+import com.davak.usageservice.client.UserClient;
 import com.davak.usageservice.dto.DeviceDto;
+import com.davak.usageservice.dto.UserDto;
 import com.davak.usageservice.model.DeviceEnergy;
 import com.influxdb.client.InfluxDBClient;
 import com.influxdb.client.QueryApi;
@@ -14,6 +17,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
@@ -28,6 +32,8 @@ public class UsageService {
 
     private final InfluxDBClient influxDBClient;
     private final DeviceClient deviceClient;
+    private final UserClient userClient;
+    private final KafkaTemplate<String, AlertEvent> kafkaTemplate;
 
     @Value("${influx.bucket}")
     private String influxBucket;
@@ -104,7 +110,54 @@ public class UsageService {
 
         log.info("User-Device Energy Map: {}", userDeviceEnergyMap);
 
+        // get users energy consumption thresholds
+        List<UUID> userIds = new ArrayList<>(userDeviceEnergyMap.keySet());
+        final Map<UUID, Double> userThresholdMap = new HashMap<>();
+        final Map<UUID, String> userEmailMap = new HashMap<>();
 
+        for (final UUID userId : userIds) {
+            try {
+                UserDto user = userClient.getUserById(userId);
+                if (user == null || user.id() == null || !user.alert()) {
+                    log.warn("User not found or alert disabled for ID: {}", userId);
+                }
+                userThresholdMap.put(userId, user.energyAlertThreshold());
+                userEmailMap.put(userId, user.email());
+            } catch (Exception e) {
+                log.warn("Failed to fetch user for ID: {}", userId);
+            }
+        }
+        log.info("User Threshold Map: {}", userThresholdMap);
 
+        // Check thresholds against aggregated usage
+        final List<UUID> alertedUsers = new ArrayList<>(userThresholdMap.keySet());
+        for (final UUID userId : alertedUsers) {
+            final double threshold = userThresholdMap.get(userId);
+            final List<DeviceEnergy> devices = userDeviceEnergyMap.get(userId);
+
+            final Double totalConsumption = devices.stream()
+                    .mapToDouble(DeviceEnergy::getEnergyConsumed)
+                    .sum();
+
+            if (totalConsumption > threshold) {
+                log.info("ALERT: User ID {} has exceeded the energy threshold! " +
+                        "Total Consumption: {}, Threshold: {}",
+                        userId, totalConsumption, threshold);
+
+                // Put message on kafka alert-topic
+                final AlertEvent alertEvent = AlertEvent.builder()
+                        .userId(userId)
+                        .message("Energy consumption threshold exceeded")
+                        .threshold(threshold)
+                        .energyConsumed(totalConsumption)
+                        .email(userEmailMap.get(userId))
+                        .build();
+                kafkaTemplate.send("energy-alerts", alertEvent);
+            } else {
+                log.info("User ID {} is within the energy threshold. " +
+                        "Total Consumption: {}, Threshold: {}",
+                        userId, totalConsumption, threshold);
+            }
+        }
     }
 }
