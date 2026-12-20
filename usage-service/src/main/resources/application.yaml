@@ -29,5 +29,9 @@ influx:
   org: davak
   bucket: usage-bucket
 
+device:
+  service:
+    url: http://localhost:8081/api/v1/device
+
 server:
   port: 8083
