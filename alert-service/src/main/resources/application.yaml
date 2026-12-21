@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: alert-service
+
+  kafka:
+    consumer:
+      group-id: alert-service
+      # A new consumer group starts from the oldest message instead of only new ones
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      # Wraps the JSON deserializer so an unreadable message is logged and skipped
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring:
+          deserializer:
+            value:
+              delegate:
+                class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+          json:
+            type:
+              mapping: alertEvent:com.davak.kafka.event.AlertEvent
+
+    bootstrap-servers:
+      - "localhost:9094"
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/home_energy_tracker
+    username: admin
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+  mail:
+    host: localhost
+    port: 1025
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+
+server:
+  port: 8084
