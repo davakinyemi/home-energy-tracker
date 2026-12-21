@@ -58,6 +58,13 @@ public class DeviceService {
         deviceRepository.deleteById(id);
     }
 
+    public List<DeviceDto> getAllDevicesByUserId(UUID userId) {
+        List<Device> devices = deviceRepository.findAllByUserId(userId);
+        return devices.stream()
+                .map(this::mapToDto)
+                .toList();
+    }
+
     private DeviceDto mapToDto(Device device) {
         return DeviceDto.builder()
                 .id(device.getId())

@@ -10,6 +10,7 @@ public record DeviceDto(
         String name,
         String type,
         String location,
-        UUID userId
+        UUID userId,
+        Double energyConsumed
 ) {
 }
