@@ -2,6 +2,13 @@ spring:
   application:
     name: insight-service
 
+  ai:
+    ollama:
+      chat:
+        model: deepseek-coder
+      init:
+        pull-model-strategy: never
+
 usage:
   service:
     url: http://localhost:8083/api/v1/usage
