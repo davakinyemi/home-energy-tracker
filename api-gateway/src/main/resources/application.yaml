@@ -1,6 +1,13 @@
 spring:
   application:
     name: api-gateway
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8091/realms/het-security-realm
+
 server:
   port: 9000
 
@@ -32,3 +39,11 @@ resilience4j:
         wait-duration-in-open-state: 5s
         permitted-number-of-calls-in-half-open-state: 2
         automatic-transition-from-open-to-half-open-enabled: true
+
+keycloak:
+  auth:
+    jwk-set-uri: http://localhost:8091/realms/het-security-realm/protocol/openid-connect/certs
+
+security:
+  excluded:
+    urls: /actuator/**
