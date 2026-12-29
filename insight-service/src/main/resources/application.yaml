@@ -13,5 +13,17 @@ usage:
   service:
     url: http://localhost:8083/api/v1/usage
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - info
+          - prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
 server:
   port: 8085

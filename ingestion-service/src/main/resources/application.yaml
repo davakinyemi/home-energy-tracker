@@ -12,6 +12,18 @@ spring:
     template:
       default-topic: "energy-usage"
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - info
+          - prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
 server:
   port: 8082  # 8080 = user-service, 8081 = device-service
 
